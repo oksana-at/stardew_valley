@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "stardew-valley-data"
+version = "0.1.0"
+description = "Import Stardew Valley game data into a SQL database."
+requires-python = ">=3.10"
+dependencies = [
+    "pandas>=2.2",
+    "psycopg2-binary>=2.9",
+    "python-dotenv>=1.0",
+    "SQLAlchemy>=2.0",
+]
+
+[tool.setuptools]
+py-modules = ["main"]
+
+[tool.setuptools.packages.find]
+include = ["parsing*", "shared*"]
