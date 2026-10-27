@@ -1,6 +1,6 @@
-from shared.config import STARDEW_VALLEY_UNPACKED_CONTENT_DIR
-import parsing.prepare_json_for_import as prepare_json
-from shared.database import engine
+from sv_analysis.shared.config import STARDEW_VALLEY_UNPACKED_CONTENT_DIR
+import sv_analysis.parsing.prepare_json_for_import as prepare_json
+from sv_analysis.shared.database import engine
 
 def to_full_path(file_name: str):
     """Convert a file name to its full path in the unpacked Stardew Valley content directory."""

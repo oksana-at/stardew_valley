@@ -3,9 +3,9 @@ requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "stardew-valley-data"
+name = "sv_analysis"
 version = "0.1.0"
-description = "Import Stardew Valley game data into a SQL database."
+description = "Data analysis project for Stardew Valley game."
 requires-python = ">=3.10"
 dependencies = [
     "pandas>=2.2",
@@ -14,8 +14,5 @@ dependencies = [
     "SQLAlchemy>=2.0",
 ]
 
-[tool.setuptools]
-py-modules = ["main"]
-
 [tool.setuptools.packages.find]
-include = ["parsing*", "shared*"]
+include = ["sv_analysis*"]

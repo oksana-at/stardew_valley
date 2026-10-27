@@ -1,5 +1,7 @@
 # stardew_valley
-Install the project as a package for imports to work
-```bash
-pip install --editable .
+
+From the repository root, install the project and run the importer as a module:
+
+```powershell
+py -m pip install --editable .
 ```
