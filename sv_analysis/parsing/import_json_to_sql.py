@@ -22,3 +22,8 @@ prepare_json.import_json_to_sql(to_full_path("FishPondData"), "fish_ponds", engi
 
 # Import fish data (fish data is structured differently, so we use a separate function)
 prepare_json.import_fish_to_sql(to_full_path("Fish"), "fish", engine, "raw")
+
+# Import fish location and fish areas (crab pots) data (locations data is structured differently, so we use a separate function)
+fish_location_df, fish_areas_df = prepare_json.read_location_fish_json_prepare_df(to_full_path("Locations"))
+prepare_json.import_df_to_sql(fish_location_df, "fish_locations", engine, "raw")
+prepare_json.import_df_to_sql(fish_areas_df, "fish_areas", engine, "raw")

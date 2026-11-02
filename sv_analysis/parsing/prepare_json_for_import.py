@@ -123,3 +123,37 @@ def import_fish_to_sql(json_file_path, table_name, engine, schema="raw"):
     fish_df = read_fish_json_prepare_df(json_file_path)
     import_df_to_sql(fish_df, table_name, engine, schema=schema)
 
+
+def read_location_fish_json_prepare_df(json_file_path):
+    """Extract fish entries and fish areas (crab pots) from Locations.json."""
+
+    with open(json_file_path, "r", encoding="utf-8") as file:
+        locations = json.load(file)
+
+    fish_records = []
+    fish_area_records = []
+
+    for location_name, location_data in locations.items():
+
+        # Extract all fish entries
+        for fish in location_data.get("Fish", []) or []:
+            fish_records.append({
+                "location": location_name,
+                **fish
+            })
+
+        # Extract all named fish areas
+        for area_id, area_data in (
+            location_data.get("FishAreas", {}) or {}
+        ).items():
+            fish_area_records.append({
+                "location": location_name,
+                "fish_area_id": area_id,
+                **area_data
+            })
+
+    # Convert records into DataFrames
+    location_fish_df = pd.DataFrame(fish_records)
+    location_fish_areas_df = pd.DataFrame(fish_area_records)
+
+    return location_fish_df, location_fish_areas_df
