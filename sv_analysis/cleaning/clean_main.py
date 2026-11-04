@@ -7,6 +7,7 @@ from sv_analysis.cleaning.clean_fish import run_fish_clean
 from sv_analysis.cleaning.clean_objects import run_objects_clean
 from sv_analysis.cleaning.fish_ponds_tags import run_fish_pond_tags
 from sv_analysis.cleaning.filter_and_move_images import run_filter_and_move_images
+from sv_analysis.cleaning.add_img_url import run_add_img_url
 
 
 def run_fish():
@@ -21,6 +22,10 @@ def run_fish():
     print("5. Fish Ponds")
     run_fish_ponds_clean()
 
+def run_images():
+    run_filter_and_move_images()
+    run_add_img_url()
+
 def run_all():
     print("Objects")
     run_objects_clean()
@@ -31,8 +36,8 @@ def run_all():
     print("Fish")
     run_fish()
     print("Images")
-    run_filter_and_move_images()
-    
+    run_images()
+
 
 def run(cmd: str | None = None):
     if not cmd: 
@@ -50,7 +55,7 @@ def run(cmd: str | None = None):
     elif cmd in ["f", "fish"]:
         run_fish()
     elif cmd in ["i", "images"]:
-        run_filter_and_move_images()
+        run_images()
     else:
         run_all()
 

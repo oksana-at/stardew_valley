@@ -9,8 +9,7 @@ def run_objects_clean():
                 "Name",
                 "Type",
                 "Category",
-                "Price",
-                "SpriteIndex"
+                "Price"
             FROM raw.objects
             """
     objects_df = sql_utils.get_sql_to_df(query)
@@ -63,30 +62,6 @@ def run_objects_clean():
         -999: "Litter",
     }
     objects_df["category_name"] = objects_df["category"].map(category_map)
-
-    #==================================
-    #CLEAN AND ADD IMAGE URLS
-    #==================================
-
-    # Get the image URLs from the image_urls table in the raw database
-    query_img = """
-            SELECT *
-            FROM raw.image_urls
-            """
-    image_df = sql_utils.get_sql_to_df(query_img)
-    image_df = cleaning.standardize_column_names(image_df)
-
-    # Replace _ with spaces and %27 with apostrophes in the Name column of image_df
-    image_df["name"] = image_df["name"].str.replace("_", " ").str.replace("%27", "'")
-
-    # Replace Large Goat Milk with L. Goat Milk
-    image_df["name"] = image_df["name"].replace({"Large Goat Milk": "L. Goat Milk"})
-
-    # Merge the image_df with the objects_df on the Name column
-    objects_df = objects_df.merge(image_df, on="name", how="left")
-
-    # Print information about the cleaned DataFrame
-    cleaning.print_df_info(objects_df)
 
     # Send the cleaned DataFrame to the clean database
     sql_utils.send_df_to_sql(objects_df, "objects_clean")

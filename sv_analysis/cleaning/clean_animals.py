@@ -16,10 +16,7 @@ def run_animals_clean():
                 "ProduceOnMature",
                 "DeluxeProduceMinimumFriendship", 
                 "DeluxeProduceCareDivisor",
-                "DeluxeProduceLuckMultiplier",
-                "Texture",
-                "SpriteWidth",
-                "SpriteHeight"
+                "DeluxeProduceLuckMultiplier"
             FROM raw.farm_animals
             """
     animals_df = sql_utils.get_sql_to_df(query)
@@ -69,10 +66,7 @@ def run_animals_clean():
                             "produce_on_mature",
                             "deluxe_produce_minimum_friendship",
                             "deluxe_produce_care_divisor",
-                            "deluxe_produce_luck_multiplier",
-                            "texture",
-                            "sprite_width", 
-                            "sprite_height"]
+                            "deluxe_produce_luck_multiplier"]
                             ]
 
     # Check info about DataFrame

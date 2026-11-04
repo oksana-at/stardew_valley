@@ -198,6 +198,11 @@ def run_fish_pond_tags():
 
     fish_pond_mapped = sql_utils.get_sql_to_df(query)
 
+    # Convert dictionaries and lists to JSON strings
+    for col in fish_pond_mapped.columns:
+        fish_pond_mapped[col] = fish_pond_mapped[col].apply(
+        lambda x: json.dumps(x) if isinstance(x, (dict, list)) else x)
+
     # Send the DataFrame to the clean database
     sql_utils.send_df_to_sql(fish_pond_mapped, "fish_pond_mapped")
 

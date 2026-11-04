@@ -12,9 +12,7 @@ def run_crops_clean():
                 "RegrowDays",
                 "HarvestItemId",
                 "HarvestMinStack",
-                "HarvestMaxStack",
-                "Texture",
-                "SpriteIndex"
+                "HarvestMaxStack"
             FROM raw.crops
             """
     crops_df = sql_utils.get_sql_to_df(query)
@@ -50,7 +48,7 @@ def run_crops_clean():
     crops_df = crops_df.drop(columns=["seasons"])
 
     # Reorder the columns in crops_df
-    crops_df = crops_df[["id", "days_to_grow", "regrow_days", "harvest_item_id", "num_harvest", "texture", "sprite_index"]]
+    crops_df = crops_df[["id", "days_to_grow", "regrow_days", "harvest_item_id", "num_harvest"]]
 
     # Send the cleaned DataFrames to the clean database
     sql_utils.send_df_to_sql(crops_df, "crops_clean")

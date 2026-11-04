@@ -35,6 +35,9 @@ def run_filter_and_move_images():
     # Join the images with the objects to filter out images that are not associated with any object
     img_filtered = img_df.merge(objects_df, how='inner', left_on='name', right_on='name')
 
+    # Save the df for later (to generate image urls and add to objects_clean)
+    sql_utils.send_df_to_sql(img_filtered, "img_filtered_map_objects")
+
     # Get the filtered file names (images that will be kept)
     img_file_names = list(img_filtered["image_filename"])
 
@@ -69,6 +72,9 @@ def run_filter_and_move_images():
 
     # Join the images with the animals to filter out images that are not associated with any animals
     animal_img_filtered = img_df.merge(animals_df, how='inner', left_on='name', right_on='id')
+
+    # Save the df for later (to generate image urls and add to objects_clean)
+    sql_utils.send_df_to_sql(animal_img_filtered, "img_filtered_map_animals")
 
     # Get the filtered file names (images that will be kept)
     animal_img_file_names = list(animal_img_filtered["image_filename"])
