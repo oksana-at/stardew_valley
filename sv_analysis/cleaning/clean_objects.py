@@ -1,4 +1,4 @@
-from sv_analysis.cleaning import sql_utils
+from sv_analysis.shared import sql_utils
 import sv_analysis.cleaning.cleaning_utils as cleaning
 
 def run_objects_clean():

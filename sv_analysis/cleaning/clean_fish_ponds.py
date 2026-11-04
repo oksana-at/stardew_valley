@@ -1,5 +1,5 @@
 import pandas as pd
-from sv_analysis.cleaning import sql_utils
+from sv_analysis.shared import sql_utils
 from sv_analysis.cleaning import cleaning_utils as cleaning
 import json
 

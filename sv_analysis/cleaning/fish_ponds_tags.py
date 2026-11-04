@@ -1,5 +1,5 @@
 import pandas as pd
-from sv_analysis.cleaning import sql_utils
+from sv_analysis.shared import sql_utils
 import json
 
 def run_fish_pond_tags():

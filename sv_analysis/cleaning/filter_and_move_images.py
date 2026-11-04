@@ -1,5 +1,5 @@
 import pandas as pd
-from sv_analysis.cleaning import sql_utils
+from sv_analysis.shared import sql_utils
 import sv_analysis.cleaning.cleaning_utils as cleaning
 import os
 from sv_analysis.shared.config import RAW_IMAGES_DIR, TARGET_IMAGES_DIR
