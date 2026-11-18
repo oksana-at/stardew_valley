@@ -43,6 +43,13 @@ def run_fish_season_location_clean():
     def change_seasons(mask, seasons):
         fish_locations.loc[mask, "seasons"] = seasons
 
+    # Change Super Cucumber and Catfish first
+    is_super_cucumber = fish_locations["name"].eq("Super Cucumber")
+    change_seasons(is_super_cucumber, "summer fall")
+
+    is_catfish = fish_locations["name"].eq("Catfish")
+    change_seasons(is_catfish, "spring fall")
+
 
     masks_all_season = [is_ginger_island, is_witch, is_woods, is_sewers, is_bugland, is_goby]
     for mask in masks_all_season:
@@ -54,22 +61,19 @@ def run_fish_season_location_clean():
     is_legend = fish_locations["name"].eq("Legend")
     is_crimsonfish = fish_locations["name"].eq("Crimsonfish")
     is_angler = fish_locations["name"].eq("Angler")
-    is_catfish = fish_locations["name"].eq("Catfish")
-    is_super_cucumber = fish_locations["name"].eq("Super Cucumber")
+    
 
     change_seasons(is_legend, "spring")
     change_seasons(is_crimsonfish, "summer")
     change_seasons(is_angler, "fall")
     fish_locations.loc[is_goby, "fish_area_type"] = "Waterfalls"
-    change_seasons(is_catfish, "spring fall")
-    change_seasons(is_super_cucumber, "summer fall")
-
+    
     # Split seasons into individual rows
     fish_locations["season"] = fish_locations["seasons"].str.split()
     fish_locations = fish_locations.explode("season")
 
-    # Drop original seasons column
-    fish_locations = fish_locations.drop(columns=["seasons"])
+    # Drop original seasons column and fish name
+    fish_locations = fish_locations.drop(columns=["seasons", "name"])
 
     # Check for duplicates
     print(fish_locations.duplicated(keep=False).sum())

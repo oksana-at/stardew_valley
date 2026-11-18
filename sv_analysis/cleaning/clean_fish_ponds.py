@@ -36,7 +36,7 @@ def run_fish_ponds_clean():
         how="inner"
     )
 
-    fish_pond = fish_pond_main[["fish_id", "fish_name", "pond_rule_id", "max_population", "spawn_time", "base_min_produce_chance", "base_max_produce_chance", "price"]].copy()
+    fish_pond = fish_pond_main[["fish_id", "pond_rule_id", "max_population", "spawn_time", "base_min_produce_chance", "base_max_produce_chance", "price"]].copy()
 
     # Change max_population from -1 to 10
     fish_pond["max_population"] = fish_pond["max_population"].replace(-1, 10)
@@ -74,7 +74,7 @@ def run_fish_ponds_clean():
 
     # Getting the data
 
-    fish_pond_produce = fish_pond_main[["fish_id", "fish_name", "pond_rule_id", "produced_items"]].copy()
+    fish_pond_produce = fish_pond_main[["fish_id", "pond_rule_id", "produced_items"]].copy()
 
 
     def parse_produce_items(value):
@@ -100,15 +100,13 @@ def run_fish_ponds_clean():
 
             produce_rows.append({
                 "fish_id": fish["fish_id"],
-                "fish_name": fish["fish_name"],
                 "pond_rule_id": fish["pond_rule_id"],
                 "produce_id": item.get("ItemId"),
                 "produce_order": order,
                 "produce_chance": item.get("Chance"),
                 "min_stack": item.get("MinStack"),
                 "max_stack": item.get("MaxStack"),
-                "required_population": item.get("RequiredPopulation"),
-                "condition": item.get("Condition")
+                "required_population": item.get("RequiredPopulation")
             })
 
 
@@ -125,6 +123,8 @@ def run_fish_ponds_clean():
     fish_pond_produce_clean["effective_max_stack"] = (
         fish_pond_produce_clean["max_stack"].replace(-1, 1))
 
+    fish_pond_produce_clean = fish_pond_produce_clean.drop(columns=["min_stack", "max_stack"])
+
     # A quick check
     cleaning.print_df_info(fish_pond_produce_clean)
 
@@ -132,7 +132,7 @@ def run_fish_ponds_clean():
     # FISH POND POPULATION GATE
     #===========================================================
 
-    fish_pond_population_gate = fish_pond_main[["fish_id", "fish_name", "pond_rule_id", "population_gates"]].copy()
+    fish_pond_population_gate = fish_pond_main[["fish_id", "pond_rule_id", "population_gates"]].copy()
 
     def parse_population_gates(value):
         if isinstance(value, dict):
@@ -175,7 +175,6 @@ def run_fish_ponds_clean():
 
                 gate_rows.append({
                     "fish_id": fish["fish_id"],
-                    "fish_name": fish["fish_name"],
                     "pond_rule_id": fish["pond_rule_id"],
                     "population_gate": int(population),
                     "item_id": item_id.replace("(O)", ""),

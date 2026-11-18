@@ -92,8 +92,8 @@ def run_fish_clean():
 
     fish_seasons = prepare_fish_seasons(fish_df)
 
-    # Remove time_ranges and seasons columns
-    fish_df = fish_df.drop(columns=["time_ranges", "seasons"])
+    # Remove time_ranges, seasons and name columns
+    fish_df = fish_df.drop(columns=["time_ranges", "seasons", "name"])
 
 
     # Check the info about df
