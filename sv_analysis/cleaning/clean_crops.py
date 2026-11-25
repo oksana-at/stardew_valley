@@ -63,8 +63,8 @@ def run_crops_clean():
     crops_df = crops_df[["id", "days_to_grow", "regrow_days", "harvest_item_id", "num_harvest", "extra_harvest_chance"]]
 
     # Send the cleaned DataFrames to the clean database
-    #sql_utils.send_df_to_sql(crops_df, "crops_clean")
-    #sql_utils.send_df_to_sql(crop_seasons, "crops_seasons")
+    sql_utils.send_df_to_sql(crops_df, "crops_clean")
+    sql_utils.send_df_to_sql(crop_seasons, "crops_seasons")
 
 if __name__ == "__main__":
     run_crops_clean()
