@@ -96,6 +96,11 @@ def run_fish_locations_clean():
     # Remove duplicates
     fish_locations_df = fish_locations_df.drop_duplicates()
 
+    # Fix Goby area type
+    is_goby = fish_locations_df["id"].eq("Goby")
+    fish_locations_df.loc[is_goby, "fish_area_type"] = "River"
+
+    
     # Final check
     print("After cleaning")
     cleaning.print_df_info(fish_locations_df)
@@ -113,7 +118,7 @@ def run_fish_locations_clean():
         {
             "location": "UndergroundMine",
             "location_chance": None,
-            "fish_area_type": "UndergroundMine",
+            "fish_area_type": "Floor20",
             "is_legendary": False,
             "precedence": None,
             "id": 158
@@ -121,7 +126,7 @@ def run_fish_locations_clean():
         {
             "location": "UndergroundMine",
             "location_chance": None,
-            "fish_area_type": "UndergroundMine",
+            "fish_area_type": "Floor60",
             "is_legendary": False,
             "precedence": None,
             "id": 161
@@ -129,7 +134,7 @@ def run_fish_locations_clean():
         {
             "location": "UndergroundMine",
             "location_chance": None,
-            "fish_area_type": "UndergroundMine",
+            "fish_area_type": "Floor100",
             "is_legendary": False,
             "precedence": None,
             "id": 162
@@ -138,8 +143,38 @@ def run_fish_locations_clean():
 
     fish_locations_df = pd.concat(
         [fish_locations_df, new_locations],
-        ignore_index=True
-    )
+        ignore_index=True)
+
+    # Fix mine floors for the rest of UndergroundMine fish
+    mine_floor_mapping = {
+    "153": [20, 60, 100],
+    "156": [20, 60],
+    "157": [20, 60]}
+
+    mine_mask = (
+        (fish_locations_df["location"] == "UndergroundMine")
+        & fish_locations_df["id"].astype(str).isin(mine_floor_mapping))
+
+    # Separate rows that need expansion
+    mine_rows = fish_locations_df.loc[mine_mask].copy()
+    other_rows = fish_locations_df.loc[~mine_mask].copy()
+
+    # Create one row per floor
+    mine_rows["fish_area_type"] = (
+        mine_rows["id"]
+        .astype(str)
+        .map(mine_floor_mapping))
+
+    mine_rows = mine_rows.explode("fish_area_type")
+
+    # Add the floor to the area name
+    mine_rows["fish_area_type"] = (
+        "Floor" + mine_rows["fish_area_type"].astype(str))
+
+    # Recombine
+    fish_locations_df = pd.concat(
+        [other_rows, mine_rows],
+        ignore_index=True)
 
     # Send the cleaned DataFrames to the clean database
     sql_utils.send_df_to_sql(fish_locations_df, "fish_locations_clean")

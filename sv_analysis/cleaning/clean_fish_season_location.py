@@ -66,7 +66,6 @@ def run_fish_season_location_clean():
     change_seasons(is_legend, "spring")
     change_seasons(is_crimsonfish, "summer")
     change_seasons(is_angler, "fall")
-    fish_locations.loc[is_goby, "fish_area_type"] = "Waterfalls"
     
     # Split seasons into individual rows
     fish_locations["season"] = fish_locations["seasons"].str.split()

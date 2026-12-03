@@ -2,6 +2,7 @@ import pandas as pd
 from sv_analysis.shared import sql_utils
 from sv_analysis.cleaning import cleaning_utils as cleaning
 import json
+import re
 
 def run_fish_ponds_clean():
     #===========================================================
@@ -45,6 +46,9 @@ def run_fish_ponds_clean():
     def calculate_spawn_time(row):
         if row["spawn_time"] != -1:
             return row["spawn_time"]
+
+        if row["pond_rule_id"] == 'LegendaryFish':
+            return None
 
         price = row["price"]
 
@@ -96,7 +100,22 @@ def run_fish_ponds_clean():
 
         produce_items = parse_produce_items(fish["produced_items"])
 
+        # Extract all fish IDs from the production conditions
         for order, item in enumerate(produce_items):
+
+            condition = item.get("Condition")
+
+            # Keep default rules
+            if condition is None:
+                applicable = True
+
+            else:
+                condition_ids = re.findall(r"\(O\)(\d+)", condition)
+
+                applicable = str(fish["fish_id"]) in condition_ids
+
+            if not applicable:
+                continue
 
             produce_rows.append({
                 "fish_id": fish["fish_id"],
@@ -106,9 +125,7 @@ def run_fish_ponds_clean():
                 "produce_chance": item.get("Chance"),
                 "min_stack": item.get("MinStack"),
                 "max_stack": item.get("MaxStack"),
-                "required_population": item.get("RequiredPopulation")
-            })
-
+                "required_population": item.get("RequiredPopulation")})
 
     fish_pond_produce_clean = pd.DataFrame(produce_rows)
     print(fish_pond_produce_clean.head())
