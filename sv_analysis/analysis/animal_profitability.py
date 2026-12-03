@@ -3,6 +3,27 @@ import pandas as pd
 import numpy as np
 import random
 
+#------------------------------------------------
+# NOTE
+# The following code calculates animal profitability based on their produce and its quality.
+# It simulates daily production for 112 days (an in-game year) and calculates the expected revenue for each animal.
+# This analysis assumes:
+    # Animals are fed and petted daily
+    # Animals are never left outside at night
+    # Animals' mood is fixed at maximum 255
+    # Animal start friendship is 0
+    # Animals receive +15 friendship points daily 
+    #   with an exception for cows, sheep, and goats who receive +20 friendship points on days they produce
+    # Friendship points are added after an animal producing
+    # Daily luck and weather are generated (accounting for weather seasonal probabilities)
+    # Foraging level 10 (for truffle quality check) and no Botanist profession
+
+# The second part of the analysis calculates the artisan goods prices based on the produce quality and quantity.
+
+# The resuts of the analysis are approximate and may not reflect the exact in-game mechanics, 
+# but they provide a statistical estimate of the expected revenue for each animal and their artisan goods.
+#------------------------------------------------
+
 def run_animals_analysis():
     rng = random.Random()
 
@@ -179,7 +200,7 @@ def run_animals_analysis():
         return max(0, min(1, probability))
 
     # Prepare a produce price lookup
-    def get_produce_price_lookup(animals_produce):
+    def get_produce_price_lookup(animals_produce) -> pd.DataFrame:
         """
         Extracts produce prices for animals and produce.
 
@@ -374,60 +395,35 @@ def run_animals_analysis():
 
         return pd.DataFrame(simulation_results)
 
-
-    def get_avg_gold_day(simulation_results):
+    
+    def get_avg_daily_revenue(simulation_results):
         """
-        Averages simulation results and returns average yearly revenue 
-        and gold per day.
+        Calculate average daily revenue across all simulations
+        for each animal.
         """
-        animal_gold_day = (simulation_results
-                        .groupby("animal")
-                        .agg(
-                            avg_yearly_revenue=("yearly_revenue", "mean"),
-                            avg_gold_day=("animal_gold_day", "mean"), 
-                            median_yearly_revenue=("yearly_revenue", "median"),
-                            median_gold_day=("animal_gold_day", "median"))
-                            .reset_index())
-        return animal_gold_day.round(2)
 
+        # Expand daily revenue lists into individual rows
+        daily_results = simulation_results[
+            ["animal", "simulation", "daily_revenue"]].explode("daily_revenue")
 
-    def get_animal_payback_days(simulation_results, animals_produce):
-        """
-        Calculate animal purchase cost payback period for each simulation.
-        """
-        # Get purchase cost
-        animal_costs = (animals_produce.drop_duplicates("animal")
-                        .set_index("animal")["animal_cost"]
-                        .to_dict())
+        daily_results = daily_results.rename(
+            columns={"daily_revenue": "daily_revenue"})
 
-        payback_results = []
+        # Assign day numbers (1-112) within each simulation
+        daily_results["day"] = (
+            daily_results.groupby(["animal", "simulation"]).cumcount() + 1)
 
-        for result in simulation_results.itertuples():
-            animal_cost = animal_costs[result.animal]
+        daily_results["daily_revenue"] = daily_results["daily_revenue"].astype(float)
 
-            cumulative_revenue = np.cumsum(result.daily_revenue)
-            # Find the first day the animal pays for itself
-            indices = np.flatnonzero(cumulative_revenue >= animal_cost)
-            if len(indices) > 0:
-                payback_day = indices[0] + 1
-            else:
-                payback_day = np.nan
+        # Average revenue for each animal and day
+        avg_daily_revenue = (
+            daily_results
+            .groupby(["animal", "day"])
+            .agg(
+                avg_daily_revenue=("daily_revenue", "mean"))
+            .reset_index())
 
-            payback_results.append({
-                "animal":result.animal, 
-                "simulation":result.simulation, 
-                "payback_days":payback_day})
-        
-        payback_df = pd.DataFrame(payback_results)
-
-        # Average the payback days
-        animal_payback_days = (payback_df
-                            .groupby("animal")
-                            .agg(
-                                avg_payback_days=("payback_days", "mean"),
-                                median_payback_days=("payback_days", "median"))
-                                .reset_index()) 
-        return animal_payback_days.round(2)
+        return avg_daily_revenue.round(2)
 
     # =============
     # ARTISAN GOODS
@@ -565,12 +561,10 @@ def run_animals_analysis():
 
     # Run the simulation and save the results
     # It takes some time to simulate, so I'll comment it out for now
-    # simulation = run_animal_simulations(animals_produce, n_simulations=1000)
-    # animal_gold_day = get_avg_gold_day(simulation)
-    # animal_payback = get_animal_payback_days(simulation, animals_produce)
+    simulation = run_animal_simulations(animals_produce, n_simulations=1000)
+    animal_gold_day = get_avg_daily_revenue(simulation)
 
-    # sql_utils.send_df_to_sql(animal_gold_day, "animals_raw_profit", schema="analysis")
-    # sql_utils.send_df_to_sql(animal_payback, "animals_payback_days", schema="analysis")
+    sql_utils.send_df_to_sql(animal_gold_day, "animals_raw_profit", schema="analysis")
     # sql_utils.send_df_to_sql(animals_artisan, "animals_artisan_prices", schema="analysis")
 
 if __name__ == "__main__":
