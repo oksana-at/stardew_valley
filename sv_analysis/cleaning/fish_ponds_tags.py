@@ -187,7 +187,6 @@ def run_fish_pond_tags():
             FROM (
                 SELECT 
                     fc.id AS fish_id,
-                    fc."name" AS fish_name,
                     m.pond_rule_id
                 FROM clean.fish_clean fc
                 LEFT JOIN clean.fish_pond_mapping_tags m
