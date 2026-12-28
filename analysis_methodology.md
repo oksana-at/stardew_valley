@@ -129,9 +129,13 @@ Crop Gold/Day is used in the following charts in Tableau Crop Profitability Dash
 
 Gold/Day is calculated using a formula taken from [Stardew Valley Wiki](https://stardewvalleywiki.com/Crops):
 
-> $\text{Min Gold/Day} = \frac{(\text{Max Harvests} \times \text{Sell Price per Harvest}) - \text{Seed Price}}{\text{Growing Days}}$
+> $$
+> \text{Min Gold/Day} = \frac{(\text{Max Harvests} \times \text{Sell Price per Harvest}) - \text{Seed Price}}{\text{Growing Days}}
+> $$
 
-> $\text{Growing Days} = \text{Days to Maturity} + ((\text{Max Harvests} - 1) \times \text{Days to Regrow})$
+> $$
+> \text{Growing Days} = \text{Days to Maturity} + ((\text{Max Harvests} - 1) \times \text{Days to Regrow})
+> $$
 
 Where:
 - __Max Harvests__ - The number of harvests within the evaluation period.
@@ -185,7 +189,9 @@ Unlike raw crop profitability, artisan profitability must account for additional
 
 The metric estimates the profit generated per day from planting a crop until the last artisan product is completed:
 
-> $\text{Artisan Gold/Day} = \frac{\text{Total Artisan Revenue} - \text{Seed Price}}{\text{Total Elapsed Days}}$
+> $$
+> \text{Artisan Gold/Day} = \frac{\text{Total Artisan Revenue} - \text{Seed Price}}{\text{Total Elapsed Days}}
+> $$
 
 Where:
 - __Total Artisan Revenue__ - Artisan Price * Total Artisan Goods
@@ -204,7 +210,9 @@ Tableau Crop Profitability Dashboard includes _"Which processing method is more 
 
 The percentage change is calculated as:
 
-> $\text{Profit Increase (\%)} = \frac{\text{Artisan Gold/Day} - \text{Raw Gold/Day}}{\text{Raw Gold/Day}} \times 100$
+> $$
+> \text{Profit Increase (\%)} = \frac{\text{Artisan Gold/Day} - \text{Raw Gold/Day}}{\text{Raw Gold/Day}} \times 100
+> $$
 
 Positive values indicate that artisan processing increases daily profitability while negative values indicate that selling a crop raw is more profitable under the assumptions used.
 
@@ -260,7 +268,9 @@ Animal produce quality is determined using the animal's friendship and mood (see
 
 First, the animal produce quality score is calculated:
 
-> $\text{Produce Quality Score} = (\frac{\text{Friendhip}}{1000}) - (1 - \frac{\text{Mood}}{225})$
+> $$
+> \text{Produce Quality Score} = (\frac{\text{Friendhip}}{1000}) - (1 - \frac{\text{Mood}}{225})
+> $$
 
 - If the score > 0.95, then (score / 2) is tested against a random number between 0-1. If successful, then iridium quality.
 - If unsuccessful, (score / 2) is tested against a random number between 0-1. If successful, then gold quality.
@@ -290,7 +300,9 @@ Chickens, Cows, and Goats can produce Large versions of their produce if their f
 
 Large product score is calculated as (see [Stardew Valley Wiki](https://stardewvalleywiki.com/Animals)):
 
-> $\text{Large Product Score} = \frac{\text{Friendship} + (\text{Mood} \times \text{Mood Modifier})}{1200}$
+> $$
+> \text{Large Product Score} = \frac{\text{Friendship} + (\text{Mood} \times \text{Mood Modifier})}{1200}
+> $$
 
 - The large product score is tested aganst a random number between 0-1.
 - If successful, a large product is produced.
@@ -305,9 +317,13 @@ Ducks and Rabbits can produce deluxe products: Duck Feather and Rabbit's Foot. T
 
 Deluxe product score is calculated as (see [Stardew Valley Wiki](https://stardewvalleywiki.com/Animals)):
 
-> $\text{Rabbit Deluxe Score} = \frac{\text{Friendship} + (\text{Mood} \times \text{Mood Modifier})}{5000} + \text{Daily Luck}$
+> $$
+> \text{Rabbit Deluxe Score} = \frac{\text{Friendship} + (\text{Mood} \times \text{Mood Modifier})}{5000} + \text{Daily Luck}
+> $$
 
-> $\text{Duck Deluxe Score} = \frac{\text{Friendship} + (\text{Mood} \times \text{Mood Modifier})}{4750} + \text{Daily Luck}$
+> $$
+> \text{Duck Deluxe Score} = \frac{\text{Friendship} + (\text{Mood} \times \text{Mood Modifier})}{4750} + \text{Daily Luck}
+> $$
 
 - The deluxe product score is tested aganst a random number between 0-1.
 - If successful, a deluxe product is produced.
@@ -353,11 +369,15 @@ Unlike Animal Gold/Day, which uses average yearly revenue, the payback calculati
 
 First, daily revenue is accumulated from the day an animal is purchased:
 
-> $\text{Cumulative Revenue}_{d} = \sum_{i=1}^{d}\text{Daily Revenue}_{i}$
+> $$
+> \text{Cumulative Revenue}_{d} = \sum_{i=1}^{d}\text{Daily Revenue}_{i}
+> $$
 
 Next, the cumulative revenue is compared with animal purchase cost. The payback day is the first day on which cumulative revenue equals or exceeds that cost:
 
-> $\text{Payback Day} = \min\{d: \text{Cumulative Revenue}_d \geq \text{Animal Cost}\}$
+> $$
+> \text{Payback Day} = \min\{d: \text{Cumulative Revenue}_d \geq \text{Animal Cost}\}
+> $$
 
 This metric represents the time required to recover the animal's purchase price through raw produce sales. Building costs, feed expenses, and other farm investments, except for animal purchase price, are not incuded.
 
@@ -412,7 +432,9 @@ Expected Artisan Price is used in the following charts in Tableau Farm Animal Pr
 
 The percentage change measures how much the selling value changes when raw produce is processed into artisan goods.
 
-> $\text{Percentage Change} = \frac{\text{Artisan Goods Value}-\text{Raw Produce Value}}{\text{Raw Produce Value}}\times 100 $
+> $$
+> \text{Percentage Change} = \frac{\text{Artisan Goods Value}-\text{Raw Produce Value}}{\text{Raw Produce Value}}\times 100
+> $$
 
 Where:
 - __Raw Produce Value__ - Selling price of one raw produce item at the specified quality.
@@ -472,11 +494,16 @@ The spawn probability of an individual fish is based on its spawn multiplier, fi
 
 This probability is calculated as:
 
-> $\text{Base Spawn Probability} = \min(0.9,\ \text{Spawn Multiplier} - max(0,\ \text{Minimum Depth} - \text{Actual Depth}) \times \text{Depth Multiplier} \times \text{Spawn Multiplier} + \frac{\text{Fishing Level}}{50})$
+> $$
+> \text{Base Spawn Probability} =
+> \min(0.9,\ \text{Spawn Multiplier} - max(0,\ \text{Minimum Depth} - \text{Actual Depth}) \times \text{Depth Multiplier} \times \text{Spawn Multiplier} + \frac{\text{Fishing Level}}{50})
+> $$
 
 Under the assumptions used in this analysis, the probability is simplified to:
 
-> $\text{Base Spawn Probability} = \min(0.9,\ \text{Spawn Multiplier} + \frac{\text{Fishing Level}}{50})$
+> $$
+> \text{Base Spawn Probability} = \min(0.9,\ \text{Spawn Multiplier} + \frac{\text{Fishing Level}}{50})
+> $$
 
 Because cast distance (Actual Depth) is assumed to be 5 (max casting distance), no depth penalty is applied. No additional modifiers from bait, tackle, or other items are included.
 
@@ -490,7 +517,9 @@ The resulting probabilities represent the likelihood of catching each fish per b
 
 Once the spawn probability has been calculated for each eligible fish, it is multiplied by that fish's base-quality selling price. The expected Gold/Bite is the sum of the expected values of all possible fish catches.
 
-> $\text{Expected Gold/Bite} = \sum_{i=1}^n P_{i} \times V_{i}$
+> $$
+> \text{Expected Gold/Bite} = \sum_{i=1}^n P_{i} \times V_{i}
+> $$
 
 Where:
 - $n$ - number of eligible fish
@@ -507,7 +536,9 @@ To compare fishing locations by hourly profitability, the expected Gold/Bite is 
 
 The analysis assumes that two fish can successfully be caught per in-game hour using an Iridium Rod with no additional bonuses.
 
-> $\text{Expected Gold/Hour} = \text{Expected Gold/Bite} \times 2$
+> $$
+> \text{Expected Gold/Hour} = \text{Expected Gold/Bite} \times 2
+> $$
 
 This is a productivity assumption used to standardize fishing results. Actual speed may differ.
 
@@ -518,7 +549,9 @@ Expected Gold/Hour is used in the following charts in Tableau Fish Profitability
 
 To make fishing profitability comparable with crop and animal profitability, the expected hourly revenue is converted into an estimated daily revenue.
 
-> $\text{Expected Gold/Day} = \text{Expected Gold/Hour} \times \text{Hours/Day}$
+> $$
+> \text{Expected Gold/Day} = \text{Expected Gold/Hour} \times \text{Hours/Day}
+> $$
 
 This is a theoretical daily estimate: it assumes fishing all day and does not account for travel time, energy limitations or interruptions.
 
@@ -565,13 +598,17 @@ The results should be interpreted as comparative estimates under the selected as
 
 The majority of fish ponds can produce Roe and, depending on the fish species and population, other items. Roe selling price varies from fish to fish and is calculated through a formula (see [Stardew Valley Wiki](https://stardewvalleywiki.com/Roe)):
 
-> $\text{Roe Price} = 30 + \frac{\text{Base Fish Price}}{2}$
+> $$
+> \text{Roe Price} = 30 + \frac{\text{Base Fish Price}}{2}
+> $$
 
 Fish pond produce has its own probabilities of being produced which depend on fish pond population and production rules. Roe has also a probability to produce more than one item - on average, 0.25 extra Roe chance.
 
 According to [Stardew Valley Wiki](https://stardewvalleywiki.com/Modding:Fish_ponds), the game fist determines whether a pond produces anything that day using a formula:
 
-> $\text{Production Check} = 15 + 8 \times \text{Population}$
+> $$
+> \text{Production Check} = 15 + 8 \times \text{Population}
+> $$
 
 It then selects population-eligible items and checks against them in a predetermined order. It is possible that a pond does not produce anything.
 
@@ -579,7 +616,10 @@ The analysis uses overall daily production probabilities, which account for both
 
 The expected Gold/Day is calculated by multiplying each item's daily production probability by its selling value and summing the results:
 
-> $\text{Expected Gold/Day} = \sum_{i=i}^n P_i \times V_i \times Q_i $
+> $$
+> \text{Expected Gold/Day} =
+> \sum_{i=i}^n P_i \times V_i \times Q_i
+> $$
 
 Where:
 - $n$ - number of possible produce items
@@ -606,22 +646,33 @@ The simulation tracks days and populations, and the expected daily revenue (Expe
 Quest expenses are deducted on the day the quest is completed.
 
 The daily contribution toward recovering the investment is:
-
-> $\text{Daily Contribution}_{\text{Day}} = \text{Expected Gold/Day}_{\text{Day}} - \text{Quest Expenses}_{\text{Day}}$
+> $$
+> \text{Daily Contribution}_{\text{Day}} = \text{Expected Gold/Day}_{\text{Day}} -
+> \text{Quest Expenses}_{\text{Day}}
+> $$
 
 The remaining investment is updated each day:
-
-> $\text{Remaining Investment}_{\text{Day}} = \text{Remaining Investment}_{\text{Day} - 1} + \text{Daily Contribution}_{\text{Day}}$
+> $$
+> \text{Remaining Investment}_{\text{Day}} =
+> \text{Remaining Investment}_{\text{Day}-1} +
+> \text{Daily Contribution}_{\text{Day}}
+> $$
 
 A negative remaining investment means that the pond has not yet recovered its construction cost. A value of zero or greater means that the investment has been recovered. 
 
 The payback period is the first day on which the remaining investment becomes zero or positive:
 
-> $\text{Payback Day} = \min{\text{Day}: \text{Remaining Investment}_\text{Day} \geq 0}$
+> $$
+> \text{Payback Day} =
+> \min{\text{Day}: \text{Remaining Investment}_\text{Day} \geq 0}
+> $$
 
 The time required to reach the target population is the first day on which the recorded population reaches 10:
 
-> $\text{Max Population Day} = \min{\text{Day}: \text{Population}_\text{Day} = 10}$
+> $$
+> \text{Max Population Day} =
+> \min{\text{Day}: \text{Population}_\text{Day} = 10}
+> $$
 
 For fish that do not reproduce, this metric is not applicable. 
 
