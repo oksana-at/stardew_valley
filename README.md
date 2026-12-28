@@ -30,7 +30,7 @@ The project focuses on three main areas:
 
 - __Fishing__: Calculating expected fishing revenue across locations, seasons, weather conditions, and time of day, as well as evaluating fish pond profitability.
 
-The analysis combines Python, SQL, PostgreSQL, and Tableau to transform raw game data into meaningful insights and interactive dashboards.
+The analysis combines Python, SQL, PostgreSQL, and Tableau to transform raw game data into meaningful insights and interactive dashboards. You can interact with the dashboard [here](https://public.tableau.com/app/profile/oksana.atamanchuk/viz/stardew_valley_dashboard/CropDashboard).
 
 __Tools & Technologies__: Python (Pandas), PostgreSQL, SQL, Jupyter Notebook, Tableau, Git.
 

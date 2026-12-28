@@ -353,7 +353,7 @@ Unlike Animal Gold/Day, which uses average yearly revenue, the payback calculati
 
 First, daily revenue is accumulated from the day an animal is purchased:
 
-> $\text{Cumulative Revenue}_d = \sum_{i=1}^{d}\text{Daily Revenue}_i $
+> $\text{Cumulative Revenue}_{d} = \sum_{i=1}^{d}\text{Daily Revenue}_{i}$
 
 Next, the cumulative revenue is compared with animal purchase cost. The payback day is the first day on which cumulative revenue equals or exceeds that cost:
 
@@ -607,11 +607,11 @@ Quest expenses are deducted on the day the quest is completed.
 
 The daily contribution toward recovering the investment is:
 
-> $\text{Daily Contribution}_\text{Day} = \text{Expected Gold/Day}_\text{Day} - \text{Quest Expenses}_\text{Day} $
+> $\text{Daily Contribution}_{\text{Day}} = \text{Expected Gold/Day}_{\text{Day}} - \text{Quest Expenses}_{\text{Day}}$
 
 The remaining investment is updated each day:
 
-> $\text{Remaining Investment}_\text{Day} = \text{Remaining Investment}_{\text{Day} - 1} + \text{Daily Contribution}_\text{Day}$
+> $\text{Remaining Investment}_{\text{Day}} = \text{Remaining Investment}_{\text{Day} - 1} + \text{Daily Contribution}_{\text{Day}}$
 
 A negative remaining investment means that the pond has not yet recovered its construction cost. A value of zero or greater means that the investment has been recovered. 
 
